@@ -1,26 +1,136 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --cream: #F7F2E8;
+  --cream-deep: #EDE5D5;
+  --linen: #E8E0D0;
+  --espresso: #2C1A0E;
+  --coffee: #6B4226;
+  --warm-brown: #8B6E5A;
+  --parchment: #D4C5B0;
+  --dusk: #7B6B9B;
+  --lavender: #C4BAD6;
+  --midnight: #0D0805;
+  --ink: #1E120A;
+  --rose-gold: #C89B94;
+  --shadow-warm: rgba(44, 26, 14, 0.15);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-cream: var(--cream);
+  --color-cream-deep: var(--cream-deep);
+  --color-linen: var(--linen);
+  --color-espresso: var(--espresso);
+  --color-coffee: var(--coffee);
+  --color-warm-brown: var(--warm-brown);
+  --color-parchment: var(--parchment);
+  --color-dusk: var(--dusk);
+  --color-lavender: var(--lavender);
+  --color-midnight: var(--midnight);
+  --color-ink: var(--ink);
+  --color-rose-gold: var(--rose-gold);
+
+  --font-serif: var(--font-cormorant);
+  --font-display: var(--font-playfair);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--cream);
+  color: var(--espresso);
+  font-family: var(--font-serif), Georgia, 'Times New Roman', serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 3px;
+}
+::-webkit-scrollbar-track {
+  background: var(--linen);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--warm-brown);
+  border-radius: 2px;
+}
+
+/* Prevent scroll when book is closed */
+body.book-closed {
+  overflow: hidden;
+}
+
+@keyframes book-pulse {
+  0%, 100% { opacity: 0.26; }
+  50% { opacity: 0.54; }
+}
+
+/* Book 3D scene */
+.book-scene {
+  perspective: 2200px;
+  perspective-origin: 50% 40%;
+}
+
+/* Premium paper texture with enhanced grain */
+.texture-paper {
+  position: relative;
+}
+.texture-paper::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+  pointer-events: none;
+  border-radius: inherit;
+}
+
+/* Chapter section base */
+.chapter-section {
+  min-height: 100vh;
+  position: relative;
+}
+
+/* Cinematic vignette */
+.vignette::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at center, transparent 60%, rgba(13, 8, 5, 0.35) 100%);
+  pointer-events: none;
+}
+
+/* Photo reveal stagger base */
+.photo-reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+.photo-reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Handwritten-feel decorative rule */
+.rule-ornamental {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+.rule-ornamental::before,
+.rule-ornamental::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.25;
 }
